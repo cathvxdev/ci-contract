@@ -51,7 +51,13 @@ you can define a contract and automatically detect regressions.
 
 CI Contract requires Python 3.10 or later.
 
-Install from the source repository:
+Install from PyPI:
+
+```bash
+python -m pip install ci-contract
+```
+
+Alternatively, install from the source repository:
 
 ```bash
 git clone https://github.com/cathvxdev/ci-contract.git
