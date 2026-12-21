@@ -9,6 +9,8 @@ and [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-21
+
 ### Added
 
 - Initial CI Contract implementation.
@@ -22,7 +24,7 @@ and [Semantic Versioning](https://semver.org/).
 - Explicit unknown evaluation results.
 - Documented CLI exit codes.
 - Example workflows and contracts.
-- Automated compatibility and regression tests.
+- 274 automated compatibility, security, and regression tests.
 - GitHub Actions CI configuration.
 - Python 3.10 through 3.14 CI test matrix.
 - Linux, Windows, and macOS CI configuration.
@@ -47,4 +49,5 @@ and [Semantic Versioning](https://semver.org/).
 - CI job execution timeouts.
 - Dependabot configuration.
 
-[Unreleased]: https://github.com/cathvxdev/ci-contract/commits/main
+[Unreleased]: https://github.com/cathvxdev/ci-contract/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/cathvxdev/ci-contract/releases/tag/v0.1.0
