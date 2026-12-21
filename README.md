@@ -3,6 +3,7 @@
 **Test your GitHub Actions workflow triggers before they break your CI.**
 
 [![CI](https://github.com/cathvxdev/ci-contract/actions/workflows/ci.yml/badge.svg)](https://github.com/cathvxdev/ci-contract/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/ci-contract)](https://pypi.org/project/ci-contract/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/status-alpha-orange.svg)](https://github.com/cathvxdev/ci-contract)
@@ -317,14 +318,14 @@ and configuring Python:
 
 ```yaml
 - name: Install CI Contract
-  run: python -m pip install .
+  run: python -m pip install ci-contract==0.1.0
 
 - name: Validate workflow contracts
   run: ci-contract test .github/contracts/ci.contract.yml
 ```
 
-This example assumes CI Contract is available as the Python
-project in the checked-out repository.
+This example installs CI Contract from PyPI. Pin the package version
+for reproducible CI runs.
 
 CI Contract uses its own contract tests to verify the trigger
 behavior of its CI workflow.
