@@ -1,0 +1,14 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include SECURITY.md
+
+recursive-include tests *.py
+recursive-include examples *.yml *.yaml
+recursive-include docs *.md
+recursive-include .github/workflows *.yml *.yaml
+recursive-include .github/contracts *.yml *.yaml
+
+global-exclude *.py[cod]
+global-exclude .DS_Store

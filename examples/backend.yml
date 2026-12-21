@@ -1,0 +1,27 @@
+name: Backend Tests
+
+on:
+  push:
+    branches:
+      - main
+      - 'release/**'
+      - '!release/beta'
+    paths:
+      - 'src/**'
+      - '!src/docs/**'
+
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run tests
+        run: echo "Running backend tests"

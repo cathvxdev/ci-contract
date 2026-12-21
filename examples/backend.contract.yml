@@ -1,0 +1,63 @@
+version: 1
+
+workflow: backend.yml
+
+cases:
+  - name: Backend changes on main trigger tests
+    event: push
+    branch: main
+    changed_files:
+      - src/app.py
+    expect: triggered
+
+  - name: Documentation changes skip tests
+    event: push
+    branch: main
+    changed_files:
+      - README.md
+    expect: skipped
+
+  - name: Develop branch skips tests
+    event: push
+    branch: develop
+    changed_files:
+      - src/app.py
+    expect: skipped
+
+  - name: Stable release triggers tests
+    event: push
+    branch: release/v1
+    changed_files:
+      - src/app.py
+    expect: triggered
+
+  - name: Beta release skips tests
+    event: push
+    branch: release/beta
+    changed_files:
+      - src/app.py
+    expect: skipped
+
+  - name: Internal documentation skips tests
+    event: push
+    branch: main
+    changed_files:
+      - src/docs/guide.md
+    expect: skipped
+
+  - name: Pull request to main triggers tests
+    event: pull_request
+    base_branch: main
+    action: opened
+    expect: triggered
+
+  - name: Closed pull request skips tests
+    event: pull_request
+    base_branch: main
+    action: closed
+    expect: skipped
+
+  - name: Missing changed files produce unknown
+    event: push
+    branch: main
+    expect: unknown

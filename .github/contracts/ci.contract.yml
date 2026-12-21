@@ -1,0 +1,58 @@
+version: 1
+
+workflow: ../workflows/ci.yml
+
+cases:
+  - name: Push to main triggers CI
+    event: push
+    branch: main
+    expect: triggered
+
+  - name: Push to develop skips CI
+    event: push
+    branch: develop
+    expect: skipped
+
+  - name: Feature branch push skips CI
+    event: push
+    branch: feature/new-command
+    expect: skipped
+
+  - name: Release tag skips CI
+    event: push
+    tag: v0.1.0
+    expect: skipped
+
+  - name: New pull request to main triggers CI
+    event: pull_request
+    base_branch: main
+    action: opened
+    expect: triggered
+
+  - name: Updated pull request triggers CI
+    event: pull_request
+    base_branch: main
+    action: synchronize
+    expect: triggered
+
+  - name: Reopened pull request triggers CI
+    event: pull_request
+    base_branch: main
+    action: reopened
+    expect: triggered
+
+  - name: Pull request to develop skips CI
+    event: pull_request
+    base_branch: develop
+    action: opened
+    expect: skipped
+
+  - name: Closed pull request skips CI
+    event: pull_request
+    base_branch: main
+    action: closed
+    expect: skipped
+
+  - name: Manual dispatch is not configured
+    event: workflow_dispatch
+    expect: skipped
